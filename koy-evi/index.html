@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İki katlı köy evi</title>
-<meta name="claude:search" content="İki katlı bir köy evinin arsa üzerine yerleştirilmiş, döndürülebilen 3B modeli. Çatı ve kat açılıp odalar gezilir, güneşin saati değiştirilir, tapu alanı girilir. Altında ölçülü kat planları ve ruhsat öncesi kontrol listesi vardır. Mimari ön tasarım, ev projesi, kat planı.">
+<meta name="claude:search" content="İki katlı bir köy evinin arsa üzerine yerleştirilmiş, döndürülebilen 3B modeli. Katlar açılır, çardak ve mangal yeri gezilir, güneşin günü ve saati değiştirilir. Altında kat planları, gün doğumu ve batımı tablosu, Ankara için maliyet hesabı ve ruhsat öncesi kontrol listesi vardır. Mimari ön tasarım, ev projesi, kat planı.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161d2b);--ink:light-dark(#1c2333,#eef2f8);--mut:light-dark(#525c70,#aebace);--civ:light-dark(#2355a3,#8db7f5);--line:light-dark(#d5dcE8,#34405a);--kir:#c8452b;--oda:light-dark(#edf2fa,#222d42)}
@@ -23,6 +23,9 @@ button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px
 button[aria-pressed=true]{background:#fff;color:#1f4a90}
 :focus-visible{outline:3px solid #f2a08c;outline-offset:2px}
 .bar label{display:flex;align-items:center;gap:12px;font-weight:600;flex:1 1 260px;min-height:44px}
+select{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:0;background:#fff;color:#1f4a90}.bar label[for=ay]{flex:none}#gunY{flex:1 1 100%;max-width:none}
+.mal table{max-width:860px}.mal td:nth-child(n+2),.mal th:nth-child(n+2){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.mal a{color:var(--civ)}.gir{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}.gir label{font-weight:600}.gir select,.gir input{display:block;width:150px;height:48px;margin-top:6px;font:600 16px Figtree,system-ui,sans-serif;padding:0 12px;border-radius:8px;border:1px solid var(--mut);background:var(--bg);color:var(--ink)}.top{font:700 clamp(26px,4.5vw,40px)/1.15 Gabarito,system-ui,sans-serif;margin-top:24px;color:var(--civ)}
+.gun table,.mal table{width:100%;border-collapse:collapse;margin-top:14px}.gun td,.gun th,.mal td,.mal th{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.gun td small,.mal td small{display:block;font-size:13px;color:var(--mut)}.gun svg{width:100%;max-width:520px;height:auto;display:block;margin:auto}
 input[type=range]{flex:1;accent-color:#ff8a6b;height:44px}output{min-width:3.2em;font-variant-numeric:tabular-nums}
 section{padding:clamp(36px,5vw,64px) max(4vw,16px)}section>div{max-width:1240px;margin:auto}
 .iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 48px;margin-top:28px}
@@ -36,11 +39,22 @@ ul{list-style:none;padding:0;margin:0}.iki li{padding:14px 0;border-top:1px soli
 </style></head><body>
 <div class="stage" id="sahne" data-g="dis"><p id="bekle">3B model yükleniyor…</p><div id="etiket"></div>
 <header><h1>İki katlı köy evi</h1><p>Taş zemin kat, ahşap çatkılı üst kat, güneye bakan cumba</p></header></div>
-<div class="bar"><div role="group" aria-label="Görünüm" id="gor"><button data-g="dis" aria-pressed="true">Dış görünüm</button><button data-g="zemin" aria-pressed="false">Zemin kat</button><button data-g="ust" aria-pressed="false">Üst kat</button><button data-g="arsa" aria-pressed="false">Arsa</button></div>
-<label for="saat">Güneş <input type="range" id="saat" min="7" max="17" step="0.5" value="15"><output id="saatY" for="saat">15:00</output></label></div>
+<div class="bar"><div role="group" aria-label="Görünüm" id="gor"><button data-g="dis" aria-pressed="true">Dış görünüm</button><button data-g="zemin" aria-pressed="false">Zemin kat</button><button data-g="ust" aria-pressed="false">Üst kat</button><button data-g="cardak" aria-pressed="false">Çardak ve mangal</button><button data-g="arsa" aria-pressed="false">Arsa</button><button data-g="gunes" aria-pressed="false">Güneş yolu</button></div>
+<label for="ay">Gün <select id="ay"></select></label><label for="saat">Saat <input type="range" id="saat" min="5" max="20" step="0.25" value="17.5"><output id="saatY" for="saat"></output></label><p id="gunY"></p></div>
 <section><div><h2>Kat planları</h2><p class="mut">Ölçüler metre, oda alanları nettir. Planların üstü kuzey.</p><div class="iki" id="plan"></div></div></section>
-<section class="kir"><div><h2>Arsaya oturumu</h2><p>Görüntüde ölçek yok. Alanı, komşu evin çatısını yaklaşık 10 m kabul ederek tahmin ettim. Tapudaki alanı yazarsanız arsa gerçek boyuna göre yeniden çizilir, evin ölçüsü değişmez.</p>
+<section class="gun"><div><h2>Güneş arsada nereden doğar, nereden batar</h2><p class="mut">Hesap arsanın konumuna göre, Türkiye saatiyle. Ufuk düz kabul edildi, çevredeki tepeler doğuşu geciktirip batışı öne alabilir.</p>
+<div class="iki"><div id="gunSvg"></div><div><table><thead><tr><th>Gün</th><th>Doğuş</th><th>Batış</th><th>Öğle yüksekliği</th></tr></thead><tbody id="gunTab"></tbody></table>
+<ul style="margin-top:24px"><li><b>Çardak evin güneybatısında</b>Çatısı öğle güneşini keser. Yazın akşamüstü güneş batıdan alçaktan girdiği için o yana asma sarılı kafes ve bir gölge ağacı koydum.</li>
+<li><b>Mangal ocağı çardaktan 5,6 m uzakta</b>Evden de yaklaşık 12 m uzakta, çakıl zeminde. Dumanın yönü hâkim rüzgâra bağlı. Rüzgâr genelde ocaktan çardağa esiyorsa ocağı diğer yana alın.</li>
+<li><b>Evin içinde</b>Doğudaki odalar sabah güneşini alır. Salon ile ebeveyn yatak odası öğleden sonra ısınır, batı pencerelerinde kepenkler bunun için var.</li></ul></div></div></div></section>
+<section class="kir"><div><h2>Arsaya oturumu</h2><p>Alan bir tahmin: komşu evin çatısını 10 m sayınca yaklaşık 3.500 m², Google Earth'ün bakış yüksekliğinden hesaplayınca yaklaşık 3.900 m² çıkıyor. Tapudaki alanı yazarsanız arsa gerçek boyuna göre yeniden çizilir, evin ölçüsü değişmez.</p>
 <label for="alan">Tapudaki alan (m²)<input id="alan" type="number" inputmode="numeric" min="1500" max="20000" step="1"></label><p id="uyari" role="status"></p><div class="say" id="say"></div></div></section>
+<section class="mal"><div><h2>Ankara için kaba maliyet</h2><p class="mut">2026 sonu fiyatlarına göre, arsa bedeli hariç. Teklif değil, bütçe tahminidir. KDV'nin dahil olup olmadığı kaynaktan kaynağa değişiyor, tekliflerde ayrıca sorun.</p>
+<div class="gir"><label for="kal">Kalite<select id="kal"><option value="25000-30000">Ekonomik</option><option value="35000-42000">Orta</option><option value="48000-60000">Yüksek</option></select></label>
+<label for="mAlt">En az TL/m²<input id="mAlt" type="number" inputmode="numeric" min="5000" max="200000" step="500"></label><label for="mUst">En çok TL/m²<input id="mUst" type="number" inputmode="numeric" min="5000" max="200000" step="500"></label></div>
+<p class="top" id="top" role="status"></p>
+<table><thead><tr><th>Kalem</th><th>En az</th><th>En çok</th></tr></thead><tbody id="malTab"></tbody></table>
+<p class="mut"><b>Kaynaklar.</b> Ev m² fiyatı: <a href="https://maliyethesap.com/blog-ankara-2026">maliyethesap.com</a>, <a href="https://www.maliyetev.com/blog/100-m2-mustakil-ev-maliyeti">maliyetev.com</a>, <a href="https://ozyurt-insaat.com/ankara-villa-insaat-maliyeti/">Özyurt İnşaat</a>. Mimari proje: <a href="https://karadagmimarlik.net/blog/mimari-proje-fiyatlari-2026">Karadağ Mimarlık</a>. Statik: <a href="https://tectonmuhendislik.com/proje-bedeli-hesaplama">Tecton</a>, <a href="https://yapidan.com/sozluk/statik-proje-nedir">yapidan.com</a>. Bunlar firma ve hesaplama siteleridir. "Varsayım" yazan kalemler için fiyat kaynağı bulamadım, rakamlar kendi tahminimdir.</p></div></section>
 <section><div><h2>Projeye geçmeden netleşecekler</h2><div class="iki"><ul>
 <li><b>Arsanın niteliği</b>Tapuda tarla yazıyorsa ev izni kısıtlı olabilir. Tarım arazisinde kullanım izni gerekip gerekmediğini il veya ilçe tarım müdürlüğüne sorun.</li>
 <li><b>Yola cephe</b>Görüntüde parselin asfalta doğrudan cephesi seçilmiyor. Doğudaki toprak izin kadastro yolu olup olmadığına bakılmalı.</li>
@@ -49,7 +63,7 @@ ul{list-style:none;padding:0;margin:0}.iki li{padding:14px 0;border-top:1px soli
 <li><b>Eğim</b>Model araziyi düz kabul ediyor. Eğim varsa su basmanı ve veranda yükseklikleri değişir.</li>
 <li><b>Su, elektrik, atık su</b>Hatların mesafesi ve fosseptik yeri, evin parseldeki son yerini etkileyebilir.</li></ul></div>
 <p class="mut">Bu bir ön tasarımdır, ruhsat projesi yerine geçmez.</p></div></section>
-<script src="ev.js"></script><script src="arsa.js"></script>
+<script src="ev.js"></script><script src="gunes.js"></script><script src="arsa.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="model.js"></script>
@@ -73,16 +87,38 @@ $('plan').innerHTML=KATLAR.map((k,ki)=>{let s='';
  s+=`<path d="M0-22H500M0-28v12M500-28v12M-22 0V400M-28 0h12M-28 400h12" stroke="var(--mut)"/>`+o(250,-30,'10,00')+o(-30,200,'8,00','transform="rotate(-90 -30 200)"');
  return `<div class="plan"><h3>${k.ad}, ${tr(k.oda.reduce((t,[,a,b,c,d])=>t+(c-a)*(d-b),0))} m² net</h3><svg viewBox="-54 -54 566 584" role="img" aria-label="${k.ad} planı">${s}</svg></div>`}).join('');
 // durum
-let M3=null,s={g:'dis',saat:15,alan:3500};
+let M3=null,s={g:'dis',saat:17.5,ay:5,alan:3500,m:[35000,42000]};
 const brut=162; // 80 + 80 + cumba 2,2
 function say(){$('say').innerHTML=[[Math.round(s.alan).toLocaleString('tr-TR')+' m²','arsa alanı'],[tr(80,0)+' m²','evin tabanı'],[brut+' m²','iki kat brüt, cumba dahil'],['%'+tr(brut/s.alan*100),'inşaat alanının arsaya oranı'],['6,20 m','saçak altı yüksekliği']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}
 const gor=g=>{s.g=g;$('sahne').dataset.g=g;for(const b of $('gor').children)b.setAttribute('aria-pressed',b.dataset.g===g);M3?.gorunum(g)};
-const saat=h=>{s.saat=h;$('saat').value=h;$('saatY').textContent=`${Math.floor(h)}:${h%1?'30':'00'}`;M3?.saat(h)};
+$('ay').innerHTML=AYLAR.map((a,i)=>`<option value="${i}">21 ${a}</option>`).join('');
+const saat=h=>{const G=gunVeri(s.ay);$('saat').min=Math.ceil(G.dogus*4)/4;$('saat').max=Math.floor(G.batis*4)/4;$('saat').value=h;h=s.saat=+$('saat').value;const k=G.konum(h);
+ $('saatY').textContent=saatYaz(h);$('gunY').textContent=`Güneş ${yonAd(k.aci)} yönünde, ufuktan ${Math.round(k.yuk)}° yukarıda. Doğuş ${saatYaz(G.dogus)}, batış ${saatYaz(G.batis)}.`;M3?.gunes(k)};
+const ay=a=>{s.ay=a;$('ay').value=a;M3?.yay(gunVeri(a));saat(s.saat)};
+$('ay').onchange=e=>ay(+e.target.value);
+{const T4=[[5,'En uzun gün','#c8452b'],[2,'İlkbahar','var(--civ)'],[8,'Sonbahar','var(--civ)'],[11,'En kısa gün','var(--mut)']];
+$('gunTab').innerHTML=T4.map(([a,ad])=>{const G=gunVeri(a),d=G.konum(G.dogus),b=G.konum(G.batis);return `<tr><td><b>21 ${AYLAR[a]}</b><small>${ad}</small></td><td>${saatYaz(G.dogus)}<small>${yonAd(d.aci)}, ${Math.round(d.aci)}°</small></td><td>${saatYaz(G.batis)}<small>${yonAd(b.aci)}, ${Math.round(b.aci)}°</small></td><td>${Math.round(G.konum(G.ogle).yuk)}°<small>saat ${saatYaz(G.ogle)}</small></td></tr>`}).join('');
+// kuşbakışı güneş diyagramı: kenar ufuk, merkez tepe noktası
+const P=(k,m=170)=>{const R=m*(90-Math.max(0,k.yuk))/90,a=k.aci*RAD;return [(R*Math.sin(a)).toFixed(1),(-R*Math.cos(a)).toFixed(1)]};let q='<circle r="170" fill="var(--oda)" stroke="var(--mut)"/><path d="M-170 0H170M0-170V170" stroke="var(--line)"/>';
+for(const [a,,c] of T4.filter(t=>t[0]!==8)){const G=gunVeri(a),pt=[];for(let i=0;i<=40;i++)pt.push(P(G.konum(G.dogus+(G.batis-G.dogus)*i/40)));q+=`<polyline points="${pt.join(' ')}" fill="none" stroke="${c}" stroke-width="4"/>`;const o=P(G.konum(G.ogle));q+=`<text x="0" y="${+o[1]-9}" font-size="15" font-weight="600" stroke="var(--oda)" stroke-width="5" paint-order="stroke">${a===2?'Mart ve Eylül':AYLAR[a]}</text>`;
+ for(const [t,yn] of [[G.dogus,'start'],[G.batis,'end']]){const k=G.konum(t),l=P({yuk:0,aci:k.aci},180);q+=`<circle cx="${P(k)[0]}" cy="${P(k)[1]}" r="6" fill="${c}"/><text x="${l[0]}" y="${+l[1]+5}" font-size="15" style="text-anchor:${yn}">${saatYaz(t)}</text>`}}
+q+='<rect x="-9" y="-7" width="18" height="14" fill="var(--kir)"/><text y="-182" font-size="16" font-weight="600">Kuzey</text><text y="196" font-size="16" font-weight="600">Güney</text><text x="-205" y="26" font-size="16" font-weight="600">Batı</text><text x="207" y="26" font-size="16" font-weight="600">Doğu</text>';
+$('gunSvg').innerHTML=`<svg viewBox="-235 -205 470 410" role="img" aria-label="Haziran, ekinoks ve aralık günlerinde güneşin gökyüzündeki yolu">${q}</svg>`}
+ // kalemler: [ad, açıklama, en az, en çok] TL
+function maliyet(){const [a,b]=s.m,olc=Math.sqrt(s.alan/PX_ALAN),cev=PARSEL.reduce((t,[x,y],i)=>{const [p,q]=PARSEL[(i+1)%PARSEL.length];return t+Math.hypot(p-x,q-y)},0)*olc;
+ const K=[['Evin yapımı, anahtar teslim',`${brut} m². Kaba inşaat bunun yaklaşık %35-39'u`,brut*a,brut*b],
+ ['Mimari proje','1.600-2.300 TL/m²',brut*1600,brut*2300],['Statik proje','180-550 TL/m²',brut*180,brut*550],['Elektrik ve mekanik proje','Varsayım',4e4,9e4],['Zemin etüdü','Sondaj sayısına göre değişir',2e4,6e4],['Ruhsat, harç, denetim','İzmir örneğinden uyarlandı',15e4,25e4],
+ ['Veranda','23,7 m², varsayım',25e4,45e4],['Çardak','16 m², varsayım',12e4,25e4],['Taş mangal ocağı','Varsayım',6e4,15e4],['Ahşap çit',`Yaklaşık ${Math.round(cev/10)*10} m, varsayım`,cev*600,cev*1500],['Yol ve çakıl zemin','Varsayım',1e5,25e4],['Su, elektrik, fosseptik','Hat mesafesine bağlı, varsayım',15e4,4e5]];
+ const tl=v=>(Math.round(v/1e4)*1e4).toLocaleString('tr-TR'),T=i=>K.reduce((t,k)=>t+k[i],0);
+ $('malTab').innerHTML=K.map(k=>`<tr><td><b>${k[0]}</b><small>${k[1]}</small></td><td>${tl(k[2])}</td><td>${tl(k[3])}</td></tr>`).join('');
+ $('top').textContent=`Toplam ${tr(T(2)/1e6)} - ${tr(T(3)/1e6)} milyon TL`;$('mAlt').value=a;$('mUst').value=b;const v=a+'-'+b;$('kal').value=v}
+$('kal').onchange=e=>{s.m=e.target.value.split('-').map(Number);maliyet()};
+for(const i of ['mAlt','mUst'])$(i).onchange=()=>{const v=[+$('mAlt').value,+$('mUst').value];if(v.every(q=>q>=5000&&q<=200000))s.m=v.sort((x,y)=>x-y);maliyet()};
 $('gor').onclick=e=>{const g=e.target.dataset.g;if(g)gor(g)};
 $('saat').oninput=e=>saat(+e.target.value);
-$('alan').onchange=e=>{const v=+e.target.value;if(!(v>=1500&&v<=20000)){$('uyari').textContent='1.500 ile 20.000 m² arasında bir değer yazın. Daha küçük arsada bu yerleşim sığmaz.';return}$('uyari').textContent='';s.alan=v;say();M3?.alan(v)};
-const basla=d=>{if(d?.alan)s=d;$('alan').value=s.alan;say();
+$('alan').onchange=e=>{const v=+e.target.value;if(!(v>=1500&&v<=20000)){$('uyari').textContent='1.500 ile 20.000 m² arasında bir değer yazın. Daha küçük arsada bu yerleşim sığmaz.';return}$('uyari').textContent='';s.alan=v;say();maliyet();M3?.alan(v)};
+const basla=d=>{if(d?.alan)s={...s,...d};$('alan').value=s.alan;say();maliyet();
  try{M3=kurModel($('sahne'),$('etiket'));M3.alan(s.alan);$('bekle').remove()}catch(e){console.error(e);M3=null;$('bekle').textContent='3B model bu cihazda açılamadı. Kat planları aşağıda.'}
- saat(s.saat);if(s.g!=='dis')gor(s.g)};
+ ay(s.ay);if(s.g!=='dis')gor(s.g)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>s);hot?.ready?hot.ready(basla):basla(hot?.data);
 }</script></body></html>
